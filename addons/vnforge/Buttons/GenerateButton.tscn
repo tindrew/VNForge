@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://ymm2d22f5fjy"]
+
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_wdnrf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48jo8"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.988235, 0.6, 0.411765, 1)
+anti_aliasing_size = 5.211
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sikv5"]
+bg_color = Color(0.180005, 0.180005, 0.180005, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.254712, 0.0925398, 0.00502828, 1)
+
+[node name="GenerateButton" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+tooltip_text = "Create a playable .tscn from the current event sheet"
+theme_override_fonts/font = ExtResource("1_wdnrf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48jo8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sikv5")
+text = "Generate Playable Scene"

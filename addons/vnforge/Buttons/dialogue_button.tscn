@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://gqkj12qcn0bv"]
+
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_ajbvu"]
+[ext_resource type="StyleBox" uid="uid://cvikyh1l2dk60" path="res://addons/vnforge/Buttons/Buttonstyle.tres" id="2_e5su7"]
+[ext_resource type="Texture2D" uid="uid://12tl1jpv2vkp" path="res://addons/vnforge/Buttons/GuiTreeTextFile.png" id="3_e5su7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5su7"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.152339, 0.139392, 0.16991, 1)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 40
+border_color = Color(0.72549, 0.266667, 0.207843, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajbvu"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.152339, 0.139392, 0.16991, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.72549, 0.266667, 0.207843, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+anti_aliasing_size = 5.256
+
+[node name="DialogueButton" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_ajbvu")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/hover = SubResource("StyleBoxFlat_e5su7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ajbvu")
+theme_override_styles/normal = ExtResource("2_e5su7")
+icon = ExtResource("3_e5su7")
+icon_alignment = 1

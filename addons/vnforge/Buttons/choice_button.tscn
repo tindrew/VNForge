@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfek3qadowl6b"]
+
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_sodc5"]
+[ext_resource type="Texture2D" uid="uid://dttv5w1vl6lus" path="res://addons/vnforge/Buttons/GuiTreeVcsBranches.png" id="3_5knan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0waq"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.152941, 0.141176, 0.168627, 1)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 40
+border_color = Color(0.25098, 0.490196, 0.47451, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+anti_aliasing_size = 4.763
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5knan"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.152941, 0.141176, 0.168627, 1)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 40
+border_color = Color(0.25098, 0.490196, 0.47451, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1153"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.152339, 0.139392, 0.16991, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.249654, 0.488849, 0.475024, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+
+[node name="ChoiceButton" type="Button"]
+size_flags_horizontal = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_sodc5")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = SubResource("StyleBoxFlat_i0waq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5knan")
+theme_override_styles/normal = SubResource("StyleBoxFlat_j1153")
+icon = ExtResource("3_5knan")
+icon_alignment = 1

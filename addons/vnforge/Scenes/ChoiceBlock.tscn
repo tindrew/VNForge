@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0t0lh2cne250"]
+
+[ext_resource type="Script" uid="uid://dh2m0cvrnbvvk" path="res://addons/vnforge/Scripts/BlockBase.gd" id="1_hr7l7"]
+[ext_resource type="PackedScene" uid="uid://bo2neldhe4xty" path="res://addons/vnforge/Buttons/expand_button.tscn" id="2_vren7"]
+[ext_resource type="PackedScene" uid="uid://dja34cpntp7xt" path="res://addons/vnforge/Buttons/delete_button.tscn" id="3_hr7l7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pyhb"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25098, 0.490196, 0.47451, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ChoiceBlock" type="MarginContainer"]
+offset_right = 176.0
+offset_bottom = 62.0
+theme_override_constants/margin_left = 40
+script = ExtResource("1_hr7l7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_7pyhb")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+text = "Choice"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="ExpandButton" parent="VBoxContainer/PanelContainer/HBoxContainer" instance=ExtResource("2_vren7")]
+layout_mode = 2
+
+[node name="DeleteButton" parent="VBoxContainer/PanelContainer/HBoxContainer" instance=ExtResource("3_hr7l7")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/MarginContainer"]
+visible = false
+layout_mode = 2
+placeholder_text = "Input a choice..."

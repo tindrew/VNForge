@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3 uid="uid://dygwvjxydrchn"]
+
+[ext_resource type="Texture2D" uid="uid://c8dply1yjoxla" path="res://addons/vnforge/Buttons/GuiTreeArrowRight.png" id="1_4y4ww"]
+[ext_resource type="Script" uid="uid://dh2m0cvrnbvvk" path="res://addons/vnforge/Scripts/BlockBase.gd" id="1_vmdf4"]
+[ext_resource type="Texture2D" uid="uid://cks6rn7t4ek1q" path="res://addons/vnforge/Buttons/GuiTreeArrowDown.png" id="2_lbneo"]
+[ext_resource type="Texture2D" uid="uid://dphyiojws2pg5" path="res://addons/vnforge/Buttons/GuiTreeRemove.png" id="3_jbhur"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pyhb"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.788235, 0.301961, 0.239216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="DialogueBlock" type="MarginContainer"]
+offset_right = 153.0
+script = ExtResource("1_vmdf4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_7pyhb")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+text = "Dialogue"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="ExpandButton" type="TextureButton" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+texture_normal = ExtResource("1_4y4ww")
+texture_pressed = ExtResource("2_lbneo")
+stretch_mode = 5
+
+[node name="DeleteButton" type="TextureButton" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 1
+texture_normal = ExtResource("3_jbhur")
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/MarginContainer"]
+visible = false
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+mouse_filter = 1
+placeholder_text = "Enter dialogue text..."
+wrap_mode = 1

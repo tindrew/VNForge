@@ -1,0 +1,149 @@
+[gd_scene load_steps=3 format=3 uid="uid://bilrt2lhnqf6v"]
+
+[ext_resource type="Texture2D" uid="uid://c14rlm0iig2as" path="res://icon.svg" id="2_rlumx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_auia2"]
+bg_color = Color(0.188969, 0.188969, 0.188969, 1)
+
+[node name="MainPanel" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MainSplit" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharacterSidebar" type="PanelContainer" parent="MainSplit"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 5
+
+[node name="CharacterVBox" type="VBoxContainer" parent="MainSplit/CharacterSidebar"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainSplit/CharacterSidebar/CharacterVBox"]
+layout_mode = 2
+text = "Characters"
+
+[node name="CharacterListScroll" type="ScrollContainer" parent="MainSplit/CharacterSidebar/CharacterVBox"]
+layout_mode = 2
+
+[node name="CharacterList" type="VBoxContainer" parent="MainSplit/CharacterSidebar/CharacterVBox/CharacterListScroll"]
+layout_mode = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_auia2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainVBox/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainVBox/PanelContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+text = "VNForge"
+
+[node name="Control" type="Control" parent="MainVBox/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddCharButton" type="Button" parent="MainVBox/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+tooltip_text = "Add Character"
+icon = ExtResource("2_rlumx")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="MainVBox/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(86, 0)
+layout_mode = 2
+
+[node name="TimelineButton" type="Button" parent="MainVBox/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+tooltip_text = "New Timeline"
+icon = ExtResource("2_rlumx")
+flat = true
+expand_icon = true
+
+[node name="DialogueButton" type="Button" parent="MainVBox/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+disabled = true
+text = "
+"
+icon = ExtResource("2_rlumx")
+flat = true
+icon_alignment = 2
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TimelineContainer" type="VBoxContainer" parent="MainVBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MainVBox/ScrollContainer/TimelineContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.93845, 0.93845, 0.93845, 1)
+text = "Click 'New Timeline' to start Then 'Add Dialogue' to add lines"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewCharPanel" type="PanelContainer" parent="MainVBox/ScrollContainer"]
+visible = false
+layout_mode = 2
+
+[node name="InputsVBox" type="VBoxContainer" parent="MainVBox/ScrollContainer/NewCharPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox"]
+layout_mode = 2
+text = "New Character"
+
+[node name="DisplayNameInput" type="LineEdit" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox"]
+layout_mode = 2
+text = "DisplayNameInput"
+placeholder_text = "Display Name"
+
+[node name="InternalNameInput" type="LineEdit" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox"]
+layout_mode = 2
+text = "InternalNameInput"
+placeholder_text = "Internal Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox"]
+layout_mode = 2
+
+[node name="ConfirmAddButton" type="Button" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox/HBoxContainer"]
+layout_mode = 2
+text = "Add"
+
+[node name="CancelButton" type="Button" parent="MainVBox/ScrollContainer/NewCharPanel/InputsVBox/HBoxContainer"]
+layout_mode = 2
+text = "Cancel"

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://8y2ik8nqmvre"]
+
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_3xm16"]
+
+[node name="Newbutton" type="Button"]
+theme_override_fonts/font = ExtResource("1_3xm16")
+text = "New Scene
+"

@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3 uid="uid://xvig2cs26qpi"]
+
+[ext_resource type="Script" uid="uid://bmvk07cxtcxsv" path="res://addons/vnforge/Scenes/CommandBlock.gd" id="1_cb6um"]
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="2_b1hcv"]
+[ext_resource type="PackedScene" uid="uid://dja34cpntp7xt" path="res://addons/vnforge/Buttons/delete_button.tscn" id="3_i6587"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsd8b"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.866405, 0.665052, 0.418606, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MusicBlock" type="MarginContainer"]
+theme_override_constants/margin_left = 0
+script = ExtResource("1_cb6um")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xsd8b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.962546, 0.962546, 0.962546, 1)
+theme_override_fonts/font = ExtResource("2_b1hcv")
+text = "Character"
+
+[node name="CharacterName" type="LineEdit" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Jon"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Expression" type="LineEdit" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+placeholder_text = "normal"
+
+[node name="PositionOption" type="OptionButton" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "left"
+popup/item_0/id = 0
+popup/item_1/text = "center"
+popup/item_1/id = 1
+popup/item_2/text = "right"
+popup/item_2/id = 2
+
+[node name="DeleteButton" parent="VBoxContainer/PanelContainer/HBoxContainer" instance=ExtResource("3_i6587")]
+layout_mode = 2

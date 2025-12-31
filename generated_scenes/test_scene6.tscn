@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://iibcbtfjud3r"]
+
+[ext_resource type="Script" uid="uid://bsghcci2b0j3o" path="res://addons/vnforge/template/VisualNovelManager.gd" id="1_0kdje"]
+[ext_resource type="Texture2D" uid="uid://cg6d2qm0mq15u" path="res://addons/vnforge/template/assets/backgrounds/bg_meadow.jpg" id="2_6thhp"]
+[ext_resource type="PackedScene" uid="uid://d0h68oc0ix6ln" path="res://addons/vnforge/template/ui/DialogueBox.tscn" id="3_ir8x1"]
+[ext_resource type="PackedScene" uid="uid://fnoyi7bbev7d" path="res://addons/vnforge/template/ui/ChoiceContainer.tscn" id="4_2k0nh"]
+
+[node name="VisualNovelScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_0kdje")
+commands = [{
+"path": "res://addons/vnforge/template/assets/backgrounds/bg_meadow.jpg",
+"type": "background"
+}, {
+"color": "ff1df9",
+"speaker": "Jon",
+"text": "...am I.....?",
+"type": "dialogue"
+}]
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6thhp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="DialogueBox" parent="." instance=ExtResource("3_ir8x1")]
+visible = false
+layout_mode = 1
+grow_vertical = 2
+
+[node name="ChoiceContainer" parent="." instance=ExtResource("4_2k0nh")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="CharactersContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

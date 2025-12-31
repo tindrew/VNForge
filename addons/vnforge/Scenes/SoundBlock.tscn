@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://cg2i2kk0mifvh"]
+
+[ext_resource type="Script" uid="uid://bmvk07cxtcxsv" path="res://addons/vnforge/Scenes/CommandBlock.gd" id="1_sv0pl"]
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="2_r6k6u"]
+[ext_resource type="PackedScene" uid="uid://dja34cpntp7xt" path="res://addons/vnforge/Buttons/delete_button.tscn" id="3_7m5nd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsd8b"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.784901, 0.275746, 0.0957068, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MusicBlock" type="MarginContainer"]
+theme_override_constants/margin_left = 0
+script = ExtResource("1_sv0pl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xsd8b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.962546, 0.962546, 0.962546, 1)
+theme_override_fonts/font = ExtResource("2_r6k6u")
+text = "Music"
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://sfx/door_open.ogg"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeleteButton" parent="VBoxContainer/PanelContainer/HBoxContainer" instance=ExtResource("3_7m5nd")]
+layout_mode = 2

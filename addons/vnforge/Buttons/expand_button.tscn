@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bo2neldhe4xty"]
+
+[ext_resource type="Texture2D" uid="uid://c8dply1yjoxla" path="res://addons/vnforge/Buttons/GuiTreeArrowRight.png" id="1_5vbyf"]
+[ext_resource type="Texture2D" uid="uid://cks6rn7t4ek1q" path="res://addons/vnforge/Buttons/GuiTreeArrowDown.png" id="2_ol5ix"]
+
+[node name="ExpandButton" type="TextureButton"]
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 1
+toggle_mode = true
+texture_normal = ExtResource("1_5vbyf")
+texture_pressed = ExtResource("2_ol5ix")
+stretch_mode = 5

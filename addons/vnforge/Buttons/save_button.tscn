@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://fgr7cjeb3ehd"]
+
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_6qoa4"]
+
+[node name="SaveButton" type="Button"]
+theme_override_fonts/font = ExtResource("1_6qoa4")
+text = "Save
+"

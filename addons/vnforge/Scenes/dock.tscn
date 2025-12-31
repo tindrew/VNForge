@@ -1,0 +1,322 @@
+[gd_scene load_steps=19 format=3 uid="uid://beadsha5gx10x"]
+
+[ext_resource type="Script" uid="uid://biorqwm8alslu" path="res://addons/vnforge/Scripts/dock.gd" id="1_qq1vb"]
+[ext_resource type="PackedScene" uid="uid://8y2ik8nqmvre" path="res://addons/vnforge/Buttons/NewScenebutton.tscn" id="2_r5gns"]
+[ext_resource type="PackedScene" uid="uid://bfek3qadowl6b" path="res://addons/vnforge/Buttons/choice_button.tscn" id="2_ytbqh"]
+[ext_resource type="PackedScene" uid="uid://gqkj12qcn0bv" path="res://addons/vnforge/Buttons/dialogue_button.tscn" id="3_455ml"]
+[ext_resource type="PackedScene" uid="uid://fgr7cjeb3ehd" path="res://addons/vnforge/Buttons/save_button.tscn" id="3_hlqlb"]
+[ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="4_gmj71"]
+[ext_resource type="PackedScene" uid="uid://ymm2d22f5fjy" path="res://addons/vnforge/Buttons/GenerateButton.tscn" id="4_sqmxw"]
+[ext_resource type="PackedScene" uid="uid://jogkamyv1wry" path="res://addons/vnforge/Buttons/jumpto_button.tscn" id="5_455ml"]
+[ext_resource type="PackedScene" uid="uid://5m2b125jd6w5" path="res://addons/vnforge/Buttons/add_background_button.tscn" id="9_0v77c"]
+[ext_resource type="PackedScene" uid="uid://1g3ehxuf01kd" path="res://addons/vnforge/Buttons/character_button.tscn" id="9_kntm6"]
+[ext_resource type="PackedScene" uid="uid://csl822aek84o6" path="res://addons/vnforge/Buttons/add_music_button.tscn" id="10_kntm6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1wdjo"]
+bg_color = Color(0.107031, 0.113181, 0.143958, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_excdl"]
+bg_color = Color(0.188235, 0.196078, 0.239216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8nk4"]
+bg_color = Color(0.152941, 0.160784, 0.2, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.152941, 0.160784, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmj71"]
+border_width_left = 1
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqmxw"]
+border_width_left = 1
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtlf7"]
+bg_color = Color(0.152941, 0.160784, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_auia2"]
+bg_color = Color(0.154828, 0.161636, 0.199111, 1)
+
+[node name="VisualNovelTool" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_qq1vb")
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1wdjo")
+
+[node name="MainVBox" type="VBoxContainer" parent="PanelContainer2"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_excdl")
+
+[node name="Toolbar" type="HBoxContainer" parent="PanelContainer2/MainVBox/PanelContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Newbutton" parent="PanelContainer2/MainVBox/PanelContainer/Toolbar" instance=ExtResource("2_r5gns")]
+layout_mode = 2
+
+[node name="SaveButton" parent="PanelContainer2/MainVBox/PanelContainer/Toolbar" instance=ExtResource("3_hlqlb")]
+layout_mode = 2
+
+[node name="GenerateButton" parent="PanelContainer2/MainVBox/PanelContainer/Toolbar" instance=ExtResource("4_sqmxw")]
+layout_mode = 2
+
+[node name="CharacterSheetButton" type="Button" parent="PanelContainer2/MainVBox/PanelContainer/Toolbar"]
+layout_mode = 2
+tooltip_text = "Open Character Sheet"
+text = "Characters"
+
+[node name="MainHSplit" type="HSplitContainer" parent="PanelContainer2/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 400
+dragging_enabled = false
+drag_area_margin_begin = 400
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MainVBox/MainHSplit"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g8nk4")
+
+[node name="LeftPanel" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="ComponentTabs" type="TabContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="ComponentsTab" type="ScrollContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 130
+theme_override_constants/margin_bottom = 28
+
+[node name="GenerateChoiceButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource("2_ytbqh")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+tooltip_text = "Add a choice"
+
+[node name="Label" type="Label" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer/MarginContainer/GenerateChoiceButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.078
+anchor_top = 0.446
+anchor_right = 1.078
+anchor_bottom = 0.446
+offset_left = 6.26399
+offset_top = -9.952
+offset_right = 64.264
+offset_bottom = 10.048
+theme_override_fonts/font = ExtResource("4_gmj71")
+text = "Choices"
+
+[node name="GenerateDialogueButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource("3_455ml")]
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Add a dialogue box to the visual novel"
+theme_type_variation = &"FlatButton"
+
+[node name="Label" type="Label" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer/MarginContainer/GenerateDialogueButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.08
+anchor_top = 0.46
+anchor_right = 1.08
+anchor_bottom = 0.46
+offset_left = 5.03999
+offset_top = -11.52
+offset_right = 74.04
+offset_bottom = 11.48
+theme_override_fonts/font = ExtResource("4_gmj71")
+text = "Dialogue"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxFlat_gmj71")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 130
+theme_override_constants/margin_bottom = 28
+
+[node name="JumpToButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer2/MarginContainer" instance=ExtResource("5_455ml")]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer2/MarginContainer/JumpToButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.083
+anchor_top = 0.522
+anchor_right = 1.083
+anchor_bottom = 0.522
+offset_left = 5.70399
+offset_top = -11.464
+offset_right = 63.704
+offset_bottom = 11.536
+theme_override_fonts/font = ExtResource("4_gmj71")
+text = "Jump to"
+
+[node name="CharacterButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer2/MarginContainer" instance=ExtResource("9_kntm6")]
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxFlat_sqmxw")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 130
+theme_override_constants/margin_bottom = 28
+
+[node name="AddMusicButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer3/MarginContainer" instance=ExtResource("10_kntm6")]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="AddBackgroundButton" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer3/MarginContainer" instance=ExtResource("9_0v77c")]
+layout_mode = 2
+tooltip_text = "Change background image"
+
+[node name="background label" type="Label" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer3/MarginContainer/AddBackgroundButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.083
+anchor_top = 0.522
+anchor_right = 1.083
+anchor_bottom = 0.522
+offset_left = 4.70401
+offset_top = -12.464
+offset_right = 125.704
+offset_bottom = 10.536
+theme_override_fonts/font = ExtResource("4_gmj71")
+text = "background"
+
+[node name="Tab2" type="ScrollContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/Tab2"]
+layout_mode = 2
+
+[node name="Tab3" type="ScrollContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/Tab3"]
+layout_mode = 2
+
+[node name="CenterRightHSplit" type="HSplitContainer" parent="PanelContainer2/MainVBox/MainHSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+split_offset = -200
+
+[node name="EventSheetScroll" type="ScrollContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/EventSheetScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wtlf7")
+
+[node name="EventSheetWrapper" type="MarginContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/EventSheetScroll/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="EventSheetVBox" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/EventSheetScroll/PanelContainer/EventSheetWrapper"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit"]
+custom_minimum_size = Vector2(-400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_auia2")
+
+[node name="InspectorPanel" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/PanelContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="InspectorScroll" type="ScrollContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/PanelContainer/InspectorPanel"]
+layout_mode = 2
+
+[node name="InspectorVBox" type="VBoxContainer" parent="PanelContainer2/MainVBox/MainHSplit/CenterRightHSplit/PanelContainer/InspectorPanel/InspectorScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="GenerateDialog" type="ConfirmationDialog" parent="."]
+title = "Generate Playable Scene"
+dialog_text = "Enter scene name (without .tscn)"
+
+[node name="SceneNameEdit" type="LineEdit" parent="GenerateDialog"]
+offset_right = 68.5625
+offset_bottom = 31.0
+text = "test_scene (default)"
+placeholder_text = "chapter_01"
+
+[connection signal="confirmed" from="GenerateDialog" to="." method="_on_generate_dialog_confirmed"]

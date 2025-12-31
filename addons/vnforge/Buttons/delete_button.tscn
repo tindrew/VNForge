@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dja34cpntp7xt"]
+
+[ext_resource type="Texture2D" uid="uid://dphyiojws2pg5" path="res://addons/vnforge/Buttons/GuiTreeRemove.png" id="1_vpgwj"]
+
+[node name="DeleteButton" type="TextureButton"]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 1
+texture_normal = ExtResource("1_vpgwj")
+stretch_mode = 3
