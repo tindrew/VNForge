@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dttv5w1vl6lus"
-path="res://.godot/imported/GuiTreeVcsBranches.png-9f9e72785477771196a66e187edc90fa.ctex"
+uid="uid://dnfv4xssq8u5k"
+path="res://.godot/imported/GuiTreeImage.png-8dc4f217ff6cb1fd392249cd4d9976ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/Buttons/GuiTreeVcsBranches.png"
-dest_files=["res://.godot/imported/GuiTreeVcsBranches.png-9f9e72785477771196a66e187edc90fa.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiTreeImage.png"
+dest_files=["res://.godot/imported/GuiTreeImage.png-8dc4f217ff6cb1fd392249cd4d9976ad.ctex"]
 
 [params]
 

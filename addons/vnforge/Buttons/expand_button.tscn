@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bo2neldhe4xty"]
 
-[ext_resource type="Texture2D" uid="uid://c8dply1yjoxla" path="res://addons/vnforge/Buttons/GuiTreeArrowRight.png" id="1_5vbyf"]
-[ext_resource type="Texture2D" uid="uid://cks6rn7t4ek1q" path="res://addons/vnforge/Buttons/GuiTreeArrowDown.png" id="2_ol5ix"]
+[ext_resource type="Texture2D" uid="uid://c8dply1yjoxla" path="res://addons/vnforge/Buttons/icons/GuiTreeArrowRight.png" id="1_5vbyf"]
+[ext_resource type="Texture2D" uid="uid://cks6rn7t4ek1q" path="res://addons/vnforge/Buttons/icons/GuiTreeArrowDown.png" id="2_ol5ix"]
 
 [node name="ExpandButton" type="TextureButton"]
 custom_minimum_size = Vector2(24, 24)

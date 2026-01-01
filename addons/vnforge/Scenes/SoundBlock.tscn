@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cg2i2kk0mifvh"]
 
-[ext_resource type="Script" uid="uid://bmvk07cxtcxsv" path="res://addons/vnforge/Scenes/CommandBlock.gd" id="1_sv0pl"]
+[ext_resource type="Script" uid="uid://bmvk07cxtcxsv" path="res://addons/vnforge/Scripts/CommandBlock.gd" id="1_sv0pl"]
 [ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="2_r6k6u"]
 [ext_resource type="PackedScene" uid="uid://dja34cpntp7xt" path="res://addons/vnforge/Buttons/delete_button.tscn" id="3_7m5nd"]
 

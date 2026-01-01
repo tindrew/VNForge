@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://dneng4qta7pkf"]
+
+[ext_resource type="Script" uid="uid://bsghcci2b0j3o" path="res://addons/vnforge/template/VisualNovelManager.gd" id="1_u0q2r"]
+[ext_resource type="Texture2D" uid="uid://bcqagvwephhdl" path="res://addons/vnforge/template/assets/backgrounds/bg_uni.jpg" id="2_lcn6t"]
+[ext_resource type="PackedScene" uid="uid://d0h68oc0ix6ln" path="res://addons/vnforge/template/ui/DialogueBox.tscn" id="3_ob2ak"]
+[ext_resource type="PackedScene" uid="uid://fnoyi7bbev7d" path="res://addons/vnforge/template/ui/ChoiceContainer.tscn" id="4_tesu0"]
+
+[node name="VisualNovelScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_u0q2r")
+commands = [{
+"text": "[Choice] ",
+"type": "dialogue"
+}, {
+"experession": "normal",
+"name": "",
+"position": "right",
+"type": "character"
+}, {
+"color": "ffffff",
+"speaker": "",
+"text": "",
+"type": "dialogue"
+}]
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_lcn6t")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="CharactersContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="MarginContainer" parent="." instance=ExtResource("3_ob2ak")]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -353.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 40
+
+[node name="ChoiceContainer" type="MarginContainer" parent="." instance=ExtResource("4_tesu0")]
+visible = false
+layout_mode = 0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 200
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]

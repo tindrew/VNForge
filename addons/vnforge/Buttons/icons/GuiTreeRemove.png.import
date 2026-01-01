@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://12tl1jpv2vkp"
-path="res://.godot/imported/GuiTreeTextFile.png-4cb29d66a0f32146f294418209c0df8c.ctex"
+uid="uid://dphyiojws2pg5"
+path="res://.godot/imported/GuiTreeRemove.png-ef81ccaf1b15c50740ac1a54f67d02cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/Buttons/GuiTreeTextFile.png"
-dest_files=["res://.godot/imported/GuiTreeTextFile.png-4cb29d66a0f32146f294418209c0df8c.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiTreeRemove.png"
+dest_files=["res://.godot/imported/GuiTreeRemove.png-ef81ccaf1b15c50740ac1a54f67d02cf.ctex"]
 
 [params]
 

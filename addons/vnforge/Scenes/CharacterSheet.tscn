@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dw4g6k51h23lc"]
 
-[ext_resource type="Script" uid="uid://c83am0twjcerw" path="res://addons/vnforge/CharacterSheet.gd" id="1_ao2dj"]
+[ext_resource type="Script" uid="uid://c83am0twjcerw" path="res://addons/vnforge/Scripts/CharacterSheet.gd" id="1_ao2dj"]
 
 [node name="CharacterSheet" type="Window"]
 title = "Character Sheet"

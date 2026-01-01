@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnfv4xssq8u5k"
-path="res://.godot/imported/GuiTreeImage.png-8c8f7aab84c7a9ad80c6d0001ba52b18.ctex"
+uid="uid://bwgnvl5pbumfv"
+path="res://.godot/imported/Label.png-24078eaaade40d65ecddadd6825cbf63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/Buttons/GuiTreeImage.png"
-dest_files=["res://.godot/imported/GuiTreeImage.png-8c8f7aab84c7a9ad80c6d0001ba52b18.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/Label.png"
+dest_files=["res://.godot/imported/Label.png-24078eaaade40d65ecddadd6825cbf63.ctex"]
 
 [params]
 

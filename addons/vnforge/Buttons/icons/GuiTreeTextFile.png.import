@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pnho1b3yarlo"
-path="res://.godot/imported/sylvie green giggle.png-153accfca955f1fc3c82867d9bc6a11e.ctex"
+uid="uid://12tl1jpv2vkp"
+path="res://.godot/imported/GuiTreeTextFile.png-0113ed69ce67aabad4ceecb4af316b28.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/template/assets/character portraits/sylvie/sylvie green giggle.png"
-dest_files=["res://.godot/imported/sylvie green giggle.png-153accfca955f1fc3c82867d9bc6a11e.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiTreeTextFile.png"
+dest_files=["res://.godot/imported/GuiTreeTextFile.png-0113ed69ce67aabad4ceecb4af316b28.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8dply1yjoxla"
-path="res://.godot/imported/GuiTreeArrowRight.png-97dc492e84c730f3612b636c09acebe6.ctex"
+uid="uid://cks6rn7t4ek1q"
+path="res://.godot/imported/GuiTreeArrowDown.png-4de20b91f8f72c04435375474a03bcc2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/Buttons/GuiTreeArrowRight.png"
-dest_files=["res://.godot/imported/GuiTreeArrowRight.png-97dc492e84c730f3612b636c09acebe6.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiTreeArrowDown.png"
+dest_files=["res://.godot/imported/GuiTreeArrowDown.png-4de20b91f8f72c04435375474a03bcc2.ctex"]
 
 [params]
 

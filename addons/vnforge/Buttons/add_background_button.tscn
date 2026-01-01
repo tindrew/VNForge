@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://5m2b125jd6w5"]
 
 [ext_resource type="FontFile" uid="uid://bditwc0qwmbpl" path="res://addons/vnforge/Fonts/Lato-Black.ttf" id="1_3cyoi"]
-[ext_resource type="Texture2D" uid="uid://dnfv4xssq8u5k" path="res://addons/vnforge/Buttons/GuiTreeImage.png" id="2_3cyoi"]
+[ext_resource type="Texture2D" uid="uid://dnfv4xssq8u5k" path="res://addons/vnforge/Buttons/icons/GuiTreeImage.png" id="2_3cyoi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0waq"]
 content_margin_left = 40.0

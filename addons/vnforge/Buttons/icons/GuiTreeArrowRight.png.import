@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg8bl77ljv8bt"
-path="res://.godot/imported/sylvie blue smile.png-164a9018a1ec331bebb5f5a8093ee925.ctex"
+uid="uid://c8dply1yjoxla"
+path="res://.godot/imported/GuiTreeArrowRight.png-be87957e7f3b54276854ce6ec768342c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/template/assets/character portraits/sylvie/sylvie blue smile.png"
-dest_files=["res://.godot/imported/sylvie blue smile.png-164a9018a1ec331bebb5f5a8093ee925.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiTreeArrowRight.png"
+dest_files=["res://.godot/imported/GuiTreeArrowRight.png-be87957e7f3b54276854ce6ec768342c.ctex"]
 
 [params]
 

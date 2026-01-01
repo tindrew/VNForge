@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c2qhibmfmwcgn"]
 
-[ext_resource type="Script" uid="uid://b02kfeke5rre3" path="res://addons/vnforge/character_dock.gd" id="1_nwys3"]
+[ext_resource type="Script" uid="uid://b02kfeke5rre3" path="res://addons/vnforge/Scripts/character_dock.gd" id="1_nwys3"]
 
 [node name="CharacterDock" type="PanelContainer"]
 script = ExtResource("1_nwys3")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj0uoxpv1pea8"
-path="res://.godot/imported/GuiSound1.png-706c61d54219b67a192440a4e5e6d356.ctex"
+uid="uid://bnlpyb3e5whiq"
+path="res://.godot/imported/happy.png-654a285b3c1e5011687614140825ac46.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/Buttons/GuiSound1.png"
-dest_files=["res://.godot/imported/GuiSound1.png-706c61d54219b67a192440a4e5e6d356.ctex"]
+source_file="res://addons/vnforge/template/assets/character portraits/happy.png"
+dest_files=["res://.godot/imported/happy.png-654a285b3c1e5011687614140825ac46.ctex"]
 
 [params]
 

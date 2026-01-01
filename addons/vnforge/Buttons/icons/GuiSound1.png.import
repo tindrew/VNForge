@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blww42nq045ua"
-path="res://.godot/imported/sylvie green surprised.png-43a2374965c146821f183ee0d6e8815a.ctex"
+uid="uid://bj0uoxpv1pea8"
+path="res://.godot/imported/GuiSound1.png-be8c21cb7b7882c2ccae630c106b2de6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/vnforge/template/assets/character portraits/sylvie/sylvie green surprised.png"
-dest_files=["res://.godot/imported/sylvie green surprised.png-43a2374965c146821f183ee0d6e8815a.ctex"]
+source_file="res://addons/vnforge/Buttons/icons/GuiSound1.png"
+dest_files=["res://.godot/imported/GuiSound1.png-be8c21cb7b7882c2ccae630c106b2de6.ctex"]
 
 [params]
 

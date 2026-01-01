@@ -1,9 +1,10 @@
 @tool
 extends Control
 
-var drop_indicator: ColorRect = null
+var drop_indicator: Control = null
 var current_drop_index: int = -1
 var character_sheet_instance: Window = null
+var original_margins: Dictionary = {}
 
 const VISUAL_NOVEL_TEMPLATE = preload("res://addons/vnforge/template/VisualNovelScene.tscn")
 const GENERATED_SCENES_PATH = "res://generated_scenes/"
@@ -18,7 +19,7 @@ const CHARACTER_BLOCK_SCENE = preload("res://addons/vnforge/Scenes/CharacterBloc
 @onready var generate_dialog: ConfirmationDialog = $GenerateDialog
 @onready var scene_name_edit: LineEdit = generate_dialog.get_node("SceneNameEdit")
 @onready var character_sheet_button: Button = $PanelContainer2/MainVBox/PanelContainer/Toolbar/CharacterSheetButton
-@onready var character_sheet_scene: PackedScene = preload("res://addons/vnforge/CharacterSheet.tscn")
+@onready var character_sheet_scene: PackedScene = preload("res://addons/vnforge/Scenes/CharacterSheet.tscn")
 @onready var music_btn: Button = $PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer3/MarginContainer/AddMusicButton
 @onready var character_btn: Button = $PanelContainer2/MainVBox/MainHSplit/PanelContainer/LeftPanel/ComponentTabs/ComponentsTab/VBoxContainer/HBoxContainer2/MarginContainer/CharacterButton
 
@@ -244,13 +245,33 @@ func _on_dialogue_button_pressed():
 func _on_choice_button_pressed():
 	_add_block(CHOICE_BLOCK_SCENE)
 
-func _add_block(block_scene: PackedScene):
-	if not event_sheet:
-		push_error("EventSheetVBox not found!")
-		return
 	
-	var block = block_scene.instantiate()
-	event_sheet.add_child(block)
+func _add_block(block_scene: PackedScene):  
+	if not event_sheet:  
+		push_error("EventSheetVBox not found!")  
+		return  
+	  
+	var block = block_scene.instantiate()  
+	  
+	# CRITICAL: Ensure block can receive drag events  
+	block.mouse_filter = Control.MOUSE_FILTER_PASS  
+	  
+	# Also ensure all child controls don't block drag events  
+	_setup_block_for_dragging(block)  
+	  
+	event_sheet.add_child(block)  
+	
+func _setup_block_for_dragging(block: MarginContainer):  
+	# Recursively set mouse filters for all child controls  
+	var stack = [block]  
+	while stack.size() > 0:  
+		var current = stack.pop_back()  
+		if current is Control:  
+			# Allow mouse events to pass through to parent for drag detection  
+			current.mouse_filter = Control.MOUSE_FILTER_PASS  
+		  
+		for child in current.get_children():  
+			stack.append(child)
 
 # ================= Drag and Drop =================
 
@@ -308,44 +329,72 @@ func _get_block_under_mouse(at_position: Vector2) -> MarginContainer:
 	return null
 
 # ====================== DROP INDICATOR ======================
-
-func _show_drop_indicator(index: int):
-	if current_drop_index == index:
-		return
-	
-	_hide_drop_indicator()
-	current_drop_index = index
-	
-	if drop_indicator == null:
-		drop_indicator = ColorRect.new()
-		drop_indicator.color = Color(0.2, 0.7, 1.0, 1.0)
-		drop_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		drop_indicator.size = Vector2(0, 20)
-		event_sheet_scroll.add_child(drop_indicator)
-	
-	var y_pos := 0.0
-	if index == 0:
-		y_pos = 0
-	elif index <= event_sheet.get_child_count():
-		var target_child = event_sheet.get_child(index - 1)
-		y_pos = target_child.position.y + target_child.size.y
-	else:
-		var last_child = event_sheet.get_child(event_sheet.get_child_count() - 1)
-		y_pos = last_child.position.y + last_child.size.y + 20
-	
-	var scroll_offset = event_sheet_scroll.scroll_vertical
-	drop_indicator.position = Vector2(10, y_pos - scroll_offset)
+func _show_drop_indicator(index: int):  
+	if current_drop_index == index:  
+		return  
+	  
+	_hide_drop_indicator()  
+	current_drop_index = index  
+	  
+	if drop_indicator == null:  
+		drop_indicator = ColorRect.new()  
+		drop_indicator.color = Color(0.2, 0.7, 1.0, 0.3)  # More transparent blue  
+		drop_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE  
+		drop_indicator.size = Vector2(0, 6)  # Taller space (was 20)  
+		  
+		# Add a prominent colored line in the center  
+		var drop_line = ColorRect.new()  
+		drop_line.color = Color(0.1, 0.5, 1.0, 0.8)  # Brighter blue line  
+		drop_line.mouse_filter = Control.MOUSE_FILTER_IGNORE  
+		drop_line.size = Vector2(event_sheet_scroll.size.x - 40, 4)  # 4px tall line  
+		#drop_line.position = Vector2(20, 18)  # Centered in 40px zone  
+		drop_indicator.add_child(drop_line)  
+	  
+	# Add spacing effect by temporarily adjusting neighboring blocks  
+	_add_drop_spacing(index)  
+	  
+	# Insert the drop indicator at the correct position in event_sheet  
+	if index >= event_sheet.get_child_count():  
+		event_sheet.add_child(drop_indicator)  
+	else:  
+		event_sheet.add_child(drop_indicator)  
+		event_sheet.move_child(drop_indicator, index)  
+	  
+	# Position the indicator  
+	drop_indicator.position = Vector2(10, 0)  
 	drop_indicator.size.x = event_sheet_scroll.size.x - 20
 
-func _hide_drop_indicator():
-	if drop_indicator:
-		drop_indicator.queue_free()
-		drop_indicator = null
-	current_drop_index = -1
-func _notification(what: int):
-	if what == NOTIFICATION_DRAG_END:
-		_hide_drop_indicator()
+func _add_drop_spacing(index: int):  
+	original_margins.clear()  
+	for i in range(event_sheet.get_child_count()):  
+		var child = event_sheet.get_child(i)  
+		if child is MarginContainer:  
+			# Store original margins before modifying  
+			original_margins[child] = {  
+				"margin_top": child.get_theme_constant("margin_top"),  
+				"margin_bottom": child.get_theme_constant("margin_bottom")  
+			}  
+			  
+			if i == index - 1:  
+				child.add_theme_constant_override("margin_bottom", 4)  
+			elif i == index:  
+				child.add_theme_constant_override("margin_top", 4)  
 
+func _hide_drop_indicator():  
+	if drop_indicator:  
+		drop_indicator.queue_free()  
+		drop_indicator = null  
+	  
+	# Restore original margins instead of removing all overrides  
+	for child in event_sheet.get_children():  
+		if child is MarginContainer and child in original_margins:  
+			var margins = original_margins[child]  
+			child.add_theme_constant_override("margin_top", margins.margin_top)  
+			child.add_theme_constant_override("margin_bottom", margins.margin_bottom)  
+	  
+	original_margins.clear()  
+	current_drop_index = -1
+	
 # ====================== Helper ======================
 
 func get_event_sheet() -> VBoxContainer:

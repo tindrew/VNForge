@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dhit2xuayhrgj"]
+[gd_scene load_steps=5 format=3 uid="uid://qinwakrkww3s"]
 
 [ext_resource type="Script" uid="uid://bsghcci2b0j3o" path="res://addons/vnforge/template/VisualNovelManager.gd" id="1_2h4d5"]
-[ext_resource type="Texture2D" uid="uid://cg6d2qm0mq15u" path="res://addons/vnforge/template/assets/backgrounds/bg_meadow.jpg" id="2_1gi48"]
+[ext_resource type="Texture2D" uid="uid://c6arrcvw6n01f" path="res://addons/vnforge/template/assets/backgrounds/bg_lecturehall.jpg" id="2_1gi48"]
 [ext_resource type="PackedScene" uid="uid://d0h68oc0ix6ln" path="res://addons/vnforge/template/ui/DialogueBox.tscn" id="3_v16ey"]
 [ext_resource type="PackedScene" uid="uid://fnoyi7bbev7d" path="res://addons/vnforge/template/ui/ChoiceContainer.tscn" id="4_o4631"]
 
@@ -16,47 +16,52 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_2h4d5")
 commands = [{
-"path": "res://addons/vnforge/template/assets/backgrounds/bg_meadow.jpg",
+"path": "res://addons/vnforge/template/assets/backgrounds/bg_lecturehall.jpg",
 "type": "background"
 }, {
-"color": "ff1df9",
-"speaker": "Jon",
+"experession": "happy",
+"name": "alice",
+"position": "right",
+"type": "character"
+}, {
+"color": "ffaae9",
+"speaker": "Alice",
 "text": "",
 "type": "dialogue"
 }, {
-"color": "ff1df9",
-"speaker": "Jon",
+"color": "ffaae9",
+"speaker": "Alice",
 "text": "Are we living in a simulation?",
 "type": "dialogue"
 }, {
-"color": "ff621d",
-"speaker": "Andevrs",
-"text": "",
-"type": "dialogue"
+"experession": "normal",
+"name": "andevrs",
+"position": "left",
+"type": "character"
 }, {
 "color": "ff621d",
 "speaker": "Andevrs",
-"text": "No, but You're living in the Procrastination Station.",
+"text": "Well, you're standing here next to a furry wolve with flames around him. What do you think?",
 "type": "dialogue"
 }, {
-"color": "ff1df9",
-"speaker": "Jon",
-"text": "Why do you always...",
+"experession": "sad",
+"name": "alice",
+"position": "right",
+"type": "character"
+}, {
+"color": "ffaae9",
+"speaker": "Alice",
+"text": "Ohh.... does that mean.... we aren't alive?",
 "type": "dialogue"
+}, {
+"experession": "normal",
+"name": "andevrs",
+"position": "center",
+"type": "character"
 }, {
 "color": "ff621d",
 "speaker": "Andevrs",
-"text": "Because I can, Jon. Because I can.",
-"type": "dialogue"
-}, {
-"color": "ff1df9",
-"speaker": "Jon",
-"text": ".....I hate you.....",
-"type": "dialogue"
-}, {
-"color": "ff621d",
-"speaker": "Andevrs",
-"text": "Enjoy your hairballs, you non-old cat lady.",
+"text": "Clearly you're a lost cause.",
 "type": "dialogue"
 }]
 
@@ -73,6 +78,14 @@ stretch_mode = 6
 
 [node name="Characters" type="Node" parent="."]
 
+[node name="CharactersContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="DialogueBox" parent="." instance=ExtResource("3_v16ey")]
 visible = false
 layout_mode = 1
@@ -85,3 +98,7 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]
